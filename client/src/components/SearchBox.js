@@ -40,6 +40,8 @@ class SearchBox extends Component {
   submit(index = this.state.selectedIndex) {
     const { terms } = this.state
     const term = index === -1 ? terms[0] : terms[index]
+    if (!term)
+      return
     this.props.onSubmit(term)
     this.setState({ autocomplete: false, inputValue: term.name })
   }
@@ -83,6 +85,8 @@ class SearchBox extends Component {
 
   onKeyDown = (ev) => {
     if (ev.code === 'Tab') {
+      if (!this.state.autocomplete)
+        return
       if (ev.shiftKey) {
         this.select(-1)
       }
