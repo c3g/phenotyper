@@ -1,23 +1,35 @@
 {
-  "name": "svelte-app",
-  "version": "1.0.0",
-  "devDependencies": {
-    "cross-env": "^5.2.0",
-    "css-loader": "^2.1.1",
-    "mini-css-extract-plugin": "^0.6.0",
-    "serve": "^11.0.0",
-    "style-loader": "^0.23.1",
-    "svelte": "^3.0.0",
-    "svelte-loader": "2.13.3",
-    "webpack": "^4.30.0",
-    "webpack-cli": "^3.3.0",
-    "webpack-dev-server": "^3.3.1"
+  "name": "client",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "axios": "^0.18.0",
+    "bluebird": "^3.5.4",
+    "classname": "0.0.0",
+    "foreman": "^3.0.1",
+    "inferno": "^7.1.12",
+    "inferno-devtools": "^7.1.12",
+    "inferno-scripts": "7.0.4",
+    "node-sass": "^4.12.0"
   },
   "scripts": {
-    "build": "cross-env NODE_ENV=production webpack",
-    "dev": "webpack-dev-server --content-base public"
+    "start": "nf start",
+    "dev": "inferno-scripts start",
+    "build": "inferno-scripts build",
+    "test": "inferno-scripts test",
+    "eject": "inferno-scripts eject",
+    "sass:build": "node-sass --source-map-embed -r -o src/styles/    src/styles/scss/",
+    "sass:watch": "node-sass --source-map-embed -r -o src/styles/ -w src/styles/scss/",
+    "end": "true"
   },
-  "dependencies": {
-    "axios": "^0.18.0"
-  }
+  "eslintConfig": {
+    "extends": "inferno-app"
+  },
+  "browserslist": [
+    ">0.2%",
+    "not dead",
+    "not ie <= 11",
+    "not op_mini all"
+  ],
+  "proxy": "http://localhost:3000"
 }

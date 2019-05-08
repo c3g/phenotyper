@@ -28,6 +28,5 @@ function genes(term, { offset = 0, max = 20 } = {}) {
 function fetch(route, options) {
   const params = options.params
   const url = BASE + route + (params ? '?' + qs.stringify(params) : '')
-  console.log({ url })
   return request({ url, json: true, ...options })
 }

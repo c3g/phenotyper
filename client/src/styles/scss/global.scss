@@ -1,0 +1,91 @@
+@import '_variables';
+
+*::selection      { background: $selection-color; }
+*::-moz-selection { background: $selection-color; }
+
+
+.App {}
+.App__logo {
+  width: 6rem;
+  height: 6rem;
+}
+.App__content {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // justify-content: center;
+  color: white;
+  padding: 2em;
+}
+.App__title {
+  font-size: calc(10px + 2vmin);
+  margin: 1em;
+}
+
+.SearchBox__content {
+  position: relative;
+  width: calc(100px + 30vw);
+}
+.SearchBox__input {
+  width: 100%;
+  padding: 4px 10px;
+  font-size: calc(10px + 1vmin);
+  color: white;
+  background-color: #555d6f;
+  border: 2px solid #4e5667;
+  border-radius: 2px;
+
+  &:focus {
+    outline: none;
+    border: 2px solid #599eff;
+  }
+}
+.SearchBox__spinner {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(120%, -50%);
+}
+.SearchBox__results {
+  width: calc(100px + 30vw);
+  padding: 4px 0;
+  border: 1px solid #4e5667;
+  background-color: #8e9ab2;
+  color: #0f1014;
+  max-height: 60vh;
+  overflow: auto;
+}
+.SearchBox__results__row {
+  padding: 0 10px;
+  display: flex;
+  cursor: pointer;
+  line-height: 1.5;
+
+  &:hover {
+    background-color: rgba(black, 0.10);
+  }
+}
+.SearchBox__results__row--selected {
+  color: white;
+  background-color: rgba(black, 0.20);
+}
+.SearchBox__result__name {
+  flex: 1 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.SearchBox__result__id {
+  flex: 0 0 auto;
+  width: 90px;
+  color: #5e6274;
+}
+.SearchBox__results__row--selected .SearchBox__result__id {
+  color: rgba(white, 0.6);
+}
+.SearchBox__results__loadMore {
+  padding: 4px 10px;
+  color: #5e6274;
+}

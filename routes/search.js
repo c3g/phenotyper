@@ -2,14 +2,26 @@
  * search.js
  */
 
+const search = require('../models/search.js')
 
-module.exports = function (fastify, opts, next) {
 
-  fastify.get('/:term', function (request, reply) {
-    console.log(request)
+module.exports = function (app, opts, next) {
 
-    Promise.resolve(['one', 'two', 'three'])
+  app.get('/autocomplete/:term', function (request, reply) {
+    const {term} = request.params
+    const fetchAll = request.query.fetchAll === 'true'
+
+    search.autocomplete(term, fetchAll)
     .then(reply.okHandler())
+    .catch(reply.errorHandler())
+  })
+
+  app.get('/by-term/:term', function (request, reply) {
+    const {term} = request.params
+
+    search.byTerm(term)
+    .then(reply.okHandler())
+    .catch(reply.errorHandler())
   })
 
   next()
