@@ -2,6 +2,7 @@
 
 const path = require('path')
 const AutoLoad = require('fastify-autoload')
+const Static = require('fastify-static')
 
 module.exports = function (fastify, opts, next) {
   // Place here your custom code!
@@ -14,6 +15,12 @@ module.exports = function (fastify, opts, next) {
   fastify.register(AutoLoad, {
     dir: path.join(__dirname, 'plugins'),
     options: Object.assign({}, opts)
+  })
+
+
+  // Public files
+  fastify.register(Static, {
+    root: path.join(__dirname, 'public'),
   })
 
   // Routes
