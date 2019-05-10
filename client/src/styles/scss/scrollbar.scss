@@ -30,6 +30,11 @@
     border: 1px solid #282c34;
     background: #3e4452;
   }
+
+  /* Corner */
+  ::-webkit-scrollbar-corner {
+    background: rgba(black, 0.1);
+  }
 }
 
 .browser-firefox * {

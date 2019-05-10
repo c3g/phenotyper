@@ -4,26 +4,61 @@
 *::-moz-selection { background: $selection-color; }
 
 
+html, body, #root, .App {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+a {
+  color: #599eff;
+}
+
+
+/*
+ * App
+ */
+
 .App {}
 .App__logo {
   width: 6rem;
   height: 6rem;
 }
 .App__content {
-  background-color: #282c34;
-  min-height: 100vh;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  // justify-content: center;
-  color: white;
   padding: 2em;
+  color: white;
+  background-color: #282c34;
+}
+.App__head {
+  flex: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.App__results {
+  flex: 1;
+  overflow: hidden;
 }
 .App__title {
   font-size: calc(10px + 2vmin);
   margin: 1em;
 }
 
+
+/*
+ * SearchBox
+ */
+
+.SearchBox {
+  position: relative;
+  margin-bottom: 1em;
+}
 .SearchBox__content {
   position: relative;
   width: calc(100px + 30vw);
@@ -49,6 +84,7 @@
   transform: translate(120%, -50%);
 }
 .SearchBox__results {
+  position: absolute;
   width: calc(100px + 30vw);
   padding: 4px 0;
   border: 1px solid #4e5667;
@@ -56,13 +92,15 @@
   color: #0f1014;
   max-height: 60vh;
   overflow: auto;
+  box-shadow: 0px 2px 4px 2px #00000045;
 }
 .SearchBox__results__row {
   padding: 0 10px;
   display: flex;
-  cursor: pointer;
   line-height: 1.5;
-
+}
+.SearchBox__results__row--clickable {
+  cursor: pointer;
   &:hover {
     background-color: rgba(black, 0.10);
   }
@@ -70,6 +108,10 @@
 .SearchBox__results__row--selected {
   color: white;
   background-color: rgba(black, 0.20);
+}
+.SearchBox__results__row--message {
+  padding: 4px 10px;
+  color: $text-color-muted;
 }
 .SearchBox__result__name {
   flex: 1 1;
@@ -85,7 +127,99 @@
 .SearchBox__results__row--selected .SearchBox__result__id {
   color: rgba(white, 0.6);
 }
-.SearchBox__results__loadMore {
-  padding: 4px 10px;
-  color: #5e6274;
+
+
+/*
+ * ResultTable
+ */
+
+.ResultTable {
+  width: 80vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 14px;
+}
+.ResultTable__head {
+  font-weight: bold;
+  padding-right: 10px;
+}
+.ResultTable__row {
+  display: flex;
+  width: 100%;
+  transition: all .15s;
+  &:hover {
+    background-color: rgba(white, 0.1);
+  }
+}
+.ResultTable__row > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 2px 4px;
+}
+.ResultTable__table {
+  flex: 1;
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  overflow: auto;
+}
+.ResultTable__table tr {
+  transition: all .15s;
+  &:hover {
+    background-color: rgba(white, 0.1);
+  }
+}
+.ResultTable__table th {
+  text-align: left;
+}
+.ResultTable__table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+.ResultTable__source {
+  width: 60px;
+}
+.ResultTable__genes {
+  width: 70px;
+}
+.ResultTable__featureNames {
+  width: 150px;
+}
+.ResultTable__diseases {
+  flex: 1;
+}
+.ResultTable__drugs {
+  flex: 1;
+}
+.ResultTable__response {
+  width: 150px;
+}
+.ResultTable__evidenceLabel {
+  width: 70px;
+  text-align: center;
+}
+.ResultTable__sourceURL {
+  width: 100px;
+}
+.ResultTable__publication {
+  width: 100px;
+}
+
+@media (min-width: 1300px) {
+  .ResultTable {
+    font-size: 16px;
+  }
+
+  .ResultTable__evidenceLabel {
+    width: 90px;
+  }
+  .ResultTable__sourceURL {
+    width: 150px;
+  }
+  .ResultTable__publication {
+    width: 150px;
+  }
 }

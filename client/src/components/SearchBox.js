@@ -61,6 +61,7 @@ class SearchBox extends Component {
     api.search.autocomplete(inputValue, fetchAll)
     .then(result => {
       this.setState({
+        isLoading: false,
         selectedIndex: -1,
         terms: result.terms,
         termsTotalCount: result.termsTotalCount,
@@ -71,8 +72,6 @@ class SearchBox extends Component {
       if (axios.isCancel(e))
         return
       // TODO(else?)
-    })
-    .finally(() => {
       this.setState({ isLoading: false })
     })
   }
@@ -107,13 +106,14 @@ class SearchBox extends Component {
 
   render() {
     const {
-      isLoading,
       inputValue,
       autocomplete,
       terms,
       termsTotalCount,
       selectedIndex,
     } = this.state
+
+    const isLoading = this.state.isLoading || this.props.isLoading
 
     return (
       <div className='SearchBox'>
@@ -135,7 +135,7 @@ class SearchBox extends Component {
                 <div
                   key={term.id}
                   role='button'
-                  className={ 'SearchBox__results__row'
+                  className={ 'SearchBox__results__row SearchBox__results__row--clickable'
                     + (selectedIndex === i ? ' SearchBox__results__row--selected' : '') }
                   onClick={() => this.submit(i)}
                 >
@@ -147,10 +147,18 @@ class SearchBox extends Component {
                 )
               }
               {
+                terms.length === 0 &&
+                  <div
+                    className='SearchBox__results__row SearchBox__results__row--message'
+                  >
+                    No result found.
+                  </div>
+              }
+              {
                 termsTotalCount > terms.length &&
                   <div
                     role='button'
-                    className='SearchBox__results__row SearchBox__results__loadMore'
+                    className='SearchBox__results__row SearchBox__results__row--clickable SearchBox__results__row--message'
                     onClick={this.onClickLoadAll}
                   >
                     Terms 0-{terms.length} of {termsTotalCount} — Click here to load all

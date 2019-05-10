@@ -16,5 +16,5 @@ function autocomplete(input, fetchAll = false) {
 }
 
 function byTerm(term) {
-
+  return vicc.search(term)
 }
