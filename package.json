@@ -9,7 +9,8 @@
   "scripts": {
     "test": "tap test/**/*.test.js",
     "start": "fastify start -l info app.js",
-    "dev": "fastify start -l info -P app.js"
+    "dev": "fastify start -l info -P app.js",
+    "build": "cd client && npm run build && cd .. && rm -rf public && cp -r ./client/build public"
   },
   "keywords": [],
   "author": "Rom Grk <romgrk.cc@gmail.com>",
