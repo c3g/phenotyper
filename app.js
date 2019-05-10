@@ -19,12 +19,10 @@ module.exports = function (fastify, opts, next) {
 
 
   // Public files
-  fastify.register(Static, {
-    root: path.join(__dirname, 'public'),
-  })
+  fastify.register(Static, { root: path.join(__dirname, 'public') })
+  fastify.register(require('./routes/root'),   { prefix: '/' })
 
   // Routes
-  fastify.register(require('./routes/root'),   { prefix: '/' })
   fastify.register(require('./routes/index'),  { prefix: '/' })
   fastify.register(require('./routes/search'), { prefix: '/api/search' })
 
