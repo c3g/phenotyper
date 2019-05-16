@@ -3,7 +3,7 @@
  */
 
 
-const hpo = require('../helpers/hpo.js')
+const DO = require('../helpers/do.js')
 const vicc = require('../helpers/vicc.js')
 
 module.exports = {
@@ -12,7 +12,7 @@ module.exports = {
 }
 
 function autocomplete(input, fetchAll = false) {
-  return hpo.search(input, fetchAll)
+  return DO.search(input, fetchAll)
 }
 
 function byTerm(term) {

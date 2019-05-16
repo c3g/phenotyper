@@ -91,7 +91,8 @@ a {
   background-color: #8e9ab2;
   color: #0f1014;
   max-height: 60vh;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   box-shadow: 0px 2px 4px 2px #00000045;
 }
 .SearchBox__results__row {
@@ -123,6 +124,7 @@ a {
   flex: 0 0 auto;
   width: 90px;
   color: #5e6274;
+  font-size: 0.8em;
 }
 .SearchBox__results__row--selected .SearchBox__result__id {
   color: rgba(white, 0.6);

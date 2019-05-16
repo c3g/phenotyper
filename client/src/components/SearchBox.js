@@ -47,8 +47,15 @@ class SearchBox extends Component {
   }
 
   fetchTerms(inputValue, fetchAll) {
-    if (inputValue === '') {
+    const searchValue = inputValue.trim()
+
+    if (searchValue === this.lastSearchValue) {
+      return
+    }
+
+    if (searchValue === '') {
       this.setState({
+        isLoading: false,
         selectedIndex: -1,
         terms: undefined,
         termsTotalCount: undefined,
@@ -57,14 +64,16 @@ class SearchBox extends Component {
       return
     }
 
+    this.lastSearchValue = searchValue
+    this.setState({ isLoading: true })
 
-    api.search.autocomplete(inputValue, fetchAll)
+    api.search.autocomplete(searchValue, fetchAll)
     .then(result => {
       this.setState({
         isLoading: false,
         selectedIndex: -1,
         terms: result.terms,
-        termsTotalCount: result.termsTotalCount,
+        termsTotalCount: result.total,
         autocomplete: true,
       })
     })
@@ -78,7 +87,7 @@ class SearchBox extends Component {
 
   setInputValue = ev => {
     const inputValue = ev.target.value
-    this.setState({ isLoading: true, inputValue, originalValue: inputValue })
+    this.setState({ inputValue, originalValue: inputValue })
     this.fetchTerms(inputValue, false)
   }
 
