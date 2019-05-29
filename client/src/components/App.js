@@ -1,7 +1,6 @@
 import { Component } from 'inferno';
 
 import * as api from '../helpers/api'
-import { evidenceLabelComparator } from '../helpers/compare'
 import Logo from './logo';
 import SearchBox from './SearchBox';
 import ResultTable from './ResultTable';
@@ -20,8 +19,6 @@ class App extends Component {
     this.setState({ isLoading: true })
     api.search.byTerm(term.name)
     .then(results => {
-
-      results.sort(evidenceLabelComparator)
 
       this.setState({ isLoading: false, results })
       console.log(results)

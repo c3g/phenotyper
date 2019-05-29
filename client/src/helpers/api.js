@@ -4,7 +4,7 @@
 
 import axios from 'axios'
 
-import { normalizeViccResult } from '../models'
+import { processResults } from '../models'
 
 
 const PREFIX = '/api'
@@ -15,7 +15,7 @@ const sources = new Map()
 export const search = {
   autocomplete: (input, fetchAll = false) =>
     get(`/search/autocomplete/${input}?fetchAll=${fetchAll}`, { id: '/search/autocomplete', single: true }) ,
-  byTerm: (term) => get(`/search/by-term/${term}`).then(result => result.hits.map(normalizeViccResult)),
+  byTerm: (term) => get(`/search/by-term/${term}`).then(processResults),
 }
 
 

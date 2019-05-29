@@ -14,36 +14,40 @@ class ResultTable extends Component {
     return (
       <div className='ResultTable'>
         <div className='ResultTable__row ResultTable__head'>
-          <div className='ResultTable__source'>Source</div>
-          <div className='ResultTable__genes'>Genes</div>
+          <div className='ResultTable__source'></div>
           <div className='ResultTable__featureNames'>Feature Names</div>
           <div className='ResultTable__diseases'>Diseases</div>
           <div className='ResultTable__drugs'>Drugs</div>
           <div className='ResultTable__response'>Response</div>
           <div className='ResultTable__evidenceLabel'>Evidence Label</div>
-          <div className='ResultTable__sourceURL'>Source URL</div>
-          <div className='ResultTable__publication'>Publications</div>
         </div>
         <div className='ResultTable__table'>
           {
-            results.map(item =>
-              <div className='ResultTable__row'>
-                <div className='ResultTable__source text-muted'>
-                  {item.source}
+            results.map(({ genes, items }) =>
+              <div className='ResultTable__group'>
+                <div className='ResultTable__row'>
+                  <div className='ResultTable__genes'>
+                    {genes}
+                  </div>
                 </div>
-                <div className='ResultTable__genes'>{item.genes.join(', ')}</div>
-                <div className='ResultTable__featureNames'>{item.featureNames}</div>
-                <div className='ResultTable__diseases'>{item.diseases}</div>
-                <div className='ResultTable__drugs'>{item.drugs}</div>
-                <div className='ResultTable__response'>{item.response}</div>
-                <div className='ResultTable__evidenceLabel'>{item.evidenceLabel}</div>
-                <div className='ResultTable__sourceURL'><a href={item.sourceURL}>{item.sourceURL}</a></div>
-                <div className='ResultTable__publication'>
-                  {
-                    item.publications &&
-                      <a href={item.publications}>{item.publications}</a>
-                  }
+
+                <div className='ResultTable__group__content'>
+                {
+                  items.map(item =>
+                    <div className='ResultTable__row'>
+                      <div className='ResultTable__source text-muted'>
+                        {item.source}
+                      </div>
+                      <div className='ResultTable__featureNames'>{item.featureNames}</div>
+                      <div className='ResultTable__diseases'>{item.diseases}</div>
+                      <div className='ResultTable__drugs'>{item.drugs}</div>
+                      <div className='ResultTable__response'>{item.response}</div>
+                      <div className='ResultTable__evidenceLabel'>{item.evidenceLabel}</div>
+                    </div>
+                  )
+                }
                 </div>
+                <div className='ResultTable__separator'/>
               </div>
             )
           }
@@ -52,6 +56,14 @@ class ResultTable extends Component {
     )
   }
 }
+
+                      /* <div className='ResultTable__sourceURL'><a href={item.sourceURL}>{item.sourceURL}</a></div>
+                       * <div className='ResultTable__publication'>
+                       *   {
+                       *     item.publications &&
+                       *       <a href={item.publications}>{item.publications}</a>
+                       *   }
+                       * </div> */
 
 /* {
  *   "source": "civic",

@@ -181,11 +181,12 @@ a {
   text-overflow: ellipsis;
   vertical-align: top;
 }
+.ResultTable__group__content {
+  border-left: 1px solid white;
+  margin-left: 0.4em;
+}
 .ResultTable__source {
   width: 60px;
-}
-.ResultTable__genes {
-  width: 70px;
 }
 .ResultTable__featureNames {
   width: 150px;
@@ -208,6 +209,13 @@ a {
 }
 .ResultTable__publication {
   width: 100px;
+}
+.ResultTable__genes {
+  padding: 2px 4px;
+  font-weight: bold;
+}
+.ResultTable__separator {
+  margin-bottom: 1em;
 }
 
 @media (min-width: 1300px) {

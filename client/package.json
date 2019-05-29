@@ -10,7 +10,8 @@
     "inferno": "^7.1.12",
     "inferno-devtools": "^7.1.12",
     "inferno-scripts": "7.0.4",
-    "node-sass": "^4.12.0"
+    "node-sass": "^4.12.0",
+    "rambda": "^2.10.2"
   },
   "scripts": {
     "start": "nf start",
