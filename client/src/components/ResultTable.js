@@ -25,10 +25,8 @@ class ResultTable extends Component {
           {
             results.map(({ genes, items }) =>
               <div className='ResultTable__group'>
-                <div className='ResultTable__row'>
-                  <div className='ResultTable__genes'>
-                    {genes}
-                  </div>
+                <div className='ResultTable__genes'>
+                  {genes}
                 </div>
 
                 <div className='ResultTable__group__content'>
