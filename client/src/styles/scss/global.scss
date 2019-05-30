@@ -150,6 +150,9 @@ a {
 .ResultTable__row {
   display: flex;
   width: 100%;
+}
+.ResultTable__row--clickable {
+  cursor: pointer;
   transition: all .15s;
   &:hover {
     background-color: rgba(white, 0.1);
@@ -185,6 +188,9 @@ a {
   border-left: 1px solid white;
   margin-left: 0.4em;
 }
+.ResultTable__icon {
+  width: 40px;
+}
 .ResultTable__source {
   width: 60px;
 }
@@ -192,7 +198,7 @@ a {
   width: 150px;
 }
 .ResultTable__diseases {
-  flex: 1;
+  flex: 2;
 }
 .ResultTable__drugs {
   flex: 1;
@@ -204,11 +210,16 @@ a {
   width: 70px;
   text-align: center;
 }
+.ResultTable__padding {
+  width: calc(40px + 60px);
+}
 .ResultTable__sourceURL {
-  width: 100px;
+  flex: 1;
+  white-space: nowrap;
 }
 .ResultTable__publication {
-  width: 100px;
+  flex: 1;
+  white-space: nowrap;
 }
 .ResultTable__genes {
   padding: 2px 4px;

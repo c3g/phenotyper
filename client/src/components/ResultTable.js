@@ -2,9 +2,35 @@
  * ResultTable.js
  */
 
-import { Component } from 'inferno';
+import { Component } from 'inferno'
+import { set, lensPath } from 'ramda'
+
+import Icon from './Icon'
 
 class ResultTable extends Component {
+  state = {
+    expandedItems: {},
+  }
+
+  toggleItem = (genes, index) => {
+    if (this.state.expandedItems[genes + '___' + index]) {
+      const expandedItems = { ...this.state.expandedItems }
+      delete expandedItems[genes + '___' + index]
+      this.setState({
+        expandedItems: expandedItems
+      })
+    }
+    else {
+      this.setState({
+        expandedItems: { ...this.state.expandedItems, [genes + '___' + index]: true }
+      })
+    }
+  }
+
+  isExpanded(genes, index) {
+    return (genes + '___' + index) in this.state.expandedItems
+  }
+
   render() {
     const { results } = this.props
 
@@ -14,7 +40,8 @@ class ResultTable extends Component {
     return (
       <div className='ResultTable'>
         <div className='ResultTable__row ResultTable__head'>
-          <div className='ResultTable__source'></div>
+          <div className='ResultTable__icon' />
+          <div className='ResultTable__source' />
           <div className='ResultTable__featureNames'>Feature Names</div>
           <div className='ResultTable__diseases'>Diseases</div>
           <div className='ResultTable__drugs'>Drugs</div>
@@ -31,17 +58,50 @@ class ResultTable extends Component {
 
                 <div className='ResultTable__group__content'>
                 {
-                  items.map(item =>
-                    <div className='ResultTable__row'>
-                      <div className='ResultTable__source text-muted'>
-                        {item.source}
+                  items.map((item, index, items, expanded = this.isExpanded(genes, index)) =>
+                    <>
+                      <div
+                          className='ResultTable__row ResultTable__row--clickable'
+                          role='button'
+                          onClick={() => this.toggleItem(genes, index)}
+                      >
+                        <div className='ResultTable__icon'>
+                          <Icon name='chevron-right' rotate={expanded ? 90 : 0}  />
+                        </div>
+                        <div className='ResultTable__source text-muted'>
+                          {item.source}
+                        </div>
+                        <div className='ResultTable__featureNames'>{item.featureNames}</div>
+                        <div className='ResultTable__diseases'>
+                          {expanded ? item.diseases : item.diseases.slice(0, 200)}
+                        </div>
+                        <div className='ResultTable__drugs'>{item.drugs}</div>
+                        <div className='ResultTable__response'>{item.response}</div>
+                        <div className='ResultTable__evidenceLabel'>{item.evidenceLabel}</div>
                       </div>
-                      <div className='ResultTable__featureNames'>{item.featureNames}</div>
-                      <div className='ResultTable__diseases'>{item.diseases}</div>
-                      <div className='ResultTable__drugs'>{item.drugs}</div>
-                      <div className='ResultTable__response'>{item.response}</div>
-                      <div className='ResultTable__evidenceLabel'>{item.evidenceLabel}</div>
-                    </div>
+
+                      {
+                        expanded &&
+                          <>
+                            <div className='ResultTable__row' >
+                              <div className='ResultTable__padding'></div>
+                              <div className='ResultTable__sourceURL'>
+                                Source: <a href={item.sourceURL}>{item.sourceURL}</a>
+                              </div>
+                            </div>
+                            <div className='ResultTable__row' >
+                              <div className='ResultTable__padding'></div>
+                              <div className='ResultTable__publication'>
+                                Publications: {
+                                  item.publications &&
+                                    <a href={item.publications}>{item.publications}</a>
+                                }
+                              </div> 
+                            </div>
+                            <div className='ResultTable__separator'/>
+                        </>
+                      }
+                    </>
                   )
                 }
                 </div>
@@ -55,13 +115,6 @@ class ResultTable extends Component {
   }
 }
 
-                      /* <div className='ResultTable__sourceURL'><a href={item.sourceURL}>{item.sourceURL}</a></div>
-                       * <div className='ResultTable__publication'>
-                       *   {
-                       *     item.publications &&
-                       *       <a href={item.publications}>{item.publications}</a>
-                       *   }
-                       * </div> */
 
 /* {
  *   "source": "civic",

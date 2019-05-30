@@ -11,7 +11,8 @@
     "inferno-devtools": "^7.1.12",
     "inferno-scripts": "7.0.4",
     "node-sass": "^4.12.0",
-    "rambda": "^2.10.2"
+    "rambda": "^2.10.2",
+    "ramda": "^0.26.1"
   },
   "scripts": {
     "start": "nf start",

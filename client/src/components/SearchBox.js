@@ -49,7 +49,7 @@ class SearchBox extends Component {
   fetchTerms(inputValue, fetchAll) {
     const searchValue = inputValue.trim()
 
-    if (searchValue === this.lastSearchValue) {
+    if (searchValue === this.lastSearchValue && !fetchAll) {
       return
     }
 
