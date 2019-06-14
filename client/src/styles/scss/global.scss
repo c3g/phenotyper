@@ -147,22 +147,6 @@ a {
   font-weight: bold;
   padding-right: 10px;
 }
-.ResultTable__row {
-  display: flex;
-  width: 100%;
-}
-.ResultTable__row--clickable {
-  cursor: pointer;
-  transition: all .15s;
-  &:hover {
-    background-color: rgba(white, 0.1);
-  }
-}
-.ResultTable__row > * {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 2px 4px;
-}
 .ResultTable__table {
   flex: 1;
   border-collapse: collapse;
@@ -184,9 +168,35 @@ a {
   text-overflow: ellipsis;
   vertical-align: top;
 }
+.ResultTable__row {
+  display: flex;
+  width: 100%;
+}
+.ResultTable__row--clickable {
+  cursor: pointer;
+  transition: all .15s;
+  &:hover {
+    background-color: rgba(white, 0.1);
+  }
+}
+.ResultTable__row--genes {
+  padding: 2px 4px;
+}
+.ResultTable__row > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 2px 4px;
+}
+.ResultTable__row--collapsed > *:not(.ResultTable__genes) {
+  color: $text-color-muted;
+}
 .ResultTable__group__content {
   border-left: 1px solid white;
   margin-left: 0.4em;
+}
+.ResultTable__genes {
+  width: 100px;
+  font-weight: bold;
 }
 .ResultTable__icon {
   width: 40px;
@@ -196,6 +206,7 @@ a {
 }
 .ResultTable__featureNames {
   width: 150px;
+  font-weight: bold;
 }
 .ResultTable__diseases {
   flex: 2;
@@ -213,18 +224,18 @@ a {
 .ResultTable__padding {
   width: calc(40px + 60px);
 }
-.ResultTable__sourceURL {
-  flex: 1;
-  white-space: nowrap;
+
+.ResultTable__details {
+  margin-left: 100px;
 }
-.ResultTable__publication {
-  flex: 1;
-  white-space: nowrap;
+.ResultTable__details th {
+  vertical-align: top;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  opacity: 0.5;
+  line-height: 1.5;
 }
-.ResultTable__genes {
-  padding: 2px 4px;
-  font-weight: bold;
-}
+
 .ResultTable__separator {
   margin-bottom: 1em;
 }

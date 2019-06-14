@@ -7,10 +7,16 @@ import ResultTable from './ResultTable';
 import Alert from './Alert';
 
 class App extends Component {
-  state = {
+  state = localStorage.PREVIOUS_STATE ? JSON.parse(localStorage.PREVIOUS_STATE) : {
     isLoading: false,
     results: undefined,
     message: undefined,
+  }
+
+  componentDidMount() {
+    window.addEventListener('unload', () => {
+      localStorage.PREVIOUS_STATE = JSON.stringify(this.state)
+    })
   }
 
   onSelectTerm = (term) => {

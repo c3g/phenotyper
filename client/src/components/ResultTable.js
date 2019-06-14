@@ -12,6 +12,21 @@ class ResultTable extends Component {
     expandedItems: {},
   }
 
+  toggleGenes = (genes) => {
+    if (this.state.expandedItems[genes]) {
+      const expandedItems = { ...this.state.expandedItems }
+      delete expandedItems[genes]
+      this.setState({
+        expandedItems: expandedItems
+      })
+    }
+    else {
+      this.setState({
+        expandedItems: { ...this.state.expandedItems, [genes]: true }
+      })
+    }
+  }
+
   toggleItem = (genes, index) => {
     if (this.state.expandedItems[genes + '___' + index]) {
       const expandedItems = { ...this.state.expandedItems }
@@ -27,8 +42,10 @@ class ResultTable extends Component {
     }
   }
 
-  isExpanded(genes, index) {
-    return (genes + '___' + index) in this.state.expandedItems
+  isExpanded(genes, index = undefined) {
+    if (index !== undefined)
+      return (genes + '___' + index) in this.state.expandedItems
+    return genes in this.state.expandedItems
   }
 
   render() {
@@ -50,69 +67,114 @@ class ResultTable extends Component {
         </div>
         <div className='ResultTable__table'>
           {
-            results.map(({ genes, items }) =>
-              <div className='ResultTable__group'>
-                <div className='ResultTable__genes'>
-                  {genes}
-                </div>
+            results.map(({ genes, items }, index, _, ) => {
+              const expanded = this.isExpanded(genes)
 
-                <div className='ResultTable__group__content'>
-                {
-                  items.map((item, index, items, expanded = this.isExpanded(genes, index)) =>
-                    <>
-                      <div
-                          className='ResultTable__row ResultTable__row--clickable'
-                          role='button'
-                          onClick={() => this.toggleItem(genes, index)}
-                      >
-                        <div className='ResultTable__icon'>
-                          <Icon name='chevron-right' rotate={expanded ? 90 : 0}  />
-                        </div>
-                        <div className='ResultTable__source text-muted'>
-                          {item.source}
-                        </div>
-                        <div className='ResultTable__featureNames'>{item.featureNames}</div>
-                        <div className='ResultTable__diseases'>
-                          {expanded ? item.diseases : item.diseases.slice(0, 200)}
-                        </div>
-                        <div className='ResultTable__drugs'>{item.drugs}</div>
-                        <div className='ResultTable__response'>{item.response}</div>
-                        <div className='ResultTable__evidenceLabel'>{item.evidenceLabel}</div>
-                      </div>
+              return (
+                <div className='ResultTable__group'>
 
+                  <div
+                    className={
+                      'ResultTable__row--genes ResultTable__row ResultTable__row--clickable'
+                      + (expanded ? '' : ' ResultTable__row--collapsed')
+                    }
+                    role='button'
+                    onClick={() => this.toggleGenes(genes)}
+                  >
+                    <div className='ResultTable__genes'>
+                      <Icon name='chevron-right' rotate={expanded ? 90 : 0}  /> {genes}
+                    </div>
+                    <div className='ResultTable__featureNames'>
+                      {expanded ? null : summary(items, 'featureNames')}
+                    </div>
+                    <div className='ResultTable__diseases'>
+                      {expanded ? null : summary(items, 'diseases')}
+                    </div>
+                    <div className='ResultTable__drugs'>
+                      {expanded ? null : summary(items, 'drugs')}
+                    </div>
+                    <div className='ResultTable__response'>
+                      {expanded ? null : summary(items, 'response')}
+                    </div>
+                    <div className='ResultTable__evidenceLabel'>
+                      {expanded ? null : summary(items, 'evidenceLabel')}
+                    </div>
+                  </div>
+
+                  {
+                    expanded &&
+                      <div className='ResultTable__group__content'>
                       {
-                        expanded &&
+                        items.map((item, index, _, expanded = this.isExpanded(genes, index)) =>
                           <>
-                            <div className='ResultTable__row' >
-                              <div className='ResultTable__padding'></div>
-                              <div className='ResultTable__sourceURL'>
-                                Source: <a href={item.sourceURL}>{item.sourceURL}</a>
+                            <div
+                                className='ResultTable__row ResultTable__row--clickable'
+                                role='button'
+                                onClick={() => this.toggleItem(genes, index)}
+                            >
+                              <div className='ResultTable__icon'>
+                                <Icon name='chevron-right' rotate={expanded ? 90 : 0}  />
                               </div>
+                              <div className='ResultTable__source text-muted'>
+                                {item.source}
+                              </div>
+                              <div className='ResultTable__featureNames'>{item.featureNames}</div>
+                              <div className='ResultTable__diseases'>
+                                {expanded ? item.diseases : item.diseases.slice(0, 200)}
+                              </div>
+                              <div className='ResultTable__drugs'>{item.drugs}</div>
+                              <div className='ResultTable__response'>{item.response}</div>
+                              <div className='ResultTable__evidenceLabel'>{item.evidenceLabel}</div>
                             </div>
-                            <div className='ResultTable__row' >
-                              <div className='ResultTable__padding'></div>
-                              <div className='ResultTable__publication'>
-                                Publications: {
-                                  item.publications &&
-                                    <a href={item.publications}>{item.publications}</a>
-                                }
-                              </div> 
-                            </div>
-                            <div className='ResultTable__separator'/>
-                        </>
+
+                            {
+                              expanded &&
+                                <>
+                                  <table className='ResultTable__details'>
+                                  <tbody>
+                                    <tr>
+                                      <th><b>Description:</b></th>
+                                      <td dangerouslySetInnerHTML={{ __html: highlight(item.description[0]) }}></td>
+                                    </tr>
+                                    <tr>
+                                      <th><b>Source:</b></th>
+                                      <td><a href={item.sourceURL}>{item.sourceURL}</a></td>
+                                    </tr>
+                                    <tr>
+                                      <th><b>Publications:</b></th>
+                                      <td>{
+                                        item.publications &&
+                                          <a href={item.publications}>{item.publications}</a>
+                                      }</td>
+                                    </tr>
+                                  </tbody>
+                                  </table>
+                                  <div className='ResultTable__separator'/>
+                              </>
+                            }
+                          </>
+                        )
                       }
-                    </>
-                  )
-                }
+                      </div>
+                  }
+                  <div className='ResultTable__separator'/>
                 </div>
-                <div className='ResultTable__separator'/>
-              </div>
-            )
+              )
+            })
           }
         </div>
       </div>
     )
   }
+}
+
+function summary(items, property) {
+  return items.map(item => item[property]).filter(Boolean).join(', ').slice(0, 100)
+}
+
+function highlight(description) {
+  return description.replace(/@kibana-highlighted-field@/g, '<b><i>')
+                    .replace(/@\/kibana-highlighted-field@/g, '</i></b>')
 }
 
 
